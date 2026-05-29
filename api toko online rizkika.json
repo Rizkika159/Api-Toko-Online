@@ -1,0 +1,596 @@
+{
+  "info": {
+    "_postman_id": "f6102bd0-7e54-4b81-88f7-4468dffb42f7",
+    "name": "Api Toko Online Rizkika",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54279379",
+    "_collection_link": "https://go.postman.co/collection/54279379-f6102bd0-7e54-4b81-88f7-4468dffb42f7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Produk",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama_produk\": \"Mouse Wireless\", \"harga\": 150000, \"stok\": 50}"
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=produk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "produk"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Produk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama_produk\": \"Mouse Gaming\", \"harga\": 250000, \"stok\": 20}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=produk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "produk"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Produk",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama_produk\": \"Mouse Gaming RGB\", \"harga\": 300000, \"stok\": 15}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=produk&id=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "produk"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Produk",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=produk&id=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "produk"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Pelanggan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=pelanggan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "pelanggan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Pelanggan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\": \"Rizki Pratama\", \"email\": \"rizki@gmail.com\", \"no_hp\": \"08123456789\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=pelanggan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "pelanggan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Pelanggan",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\": \"Rizki P\", \"email\": \"rizki_new@gmail.com\", \"no_hp\": \"0812999988\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=pelanggan&id=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "pelanggan"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Pesanan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id_pelanggan\": 1, \"total_harga\": 500000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=pesanan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "pesanan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Pesanan",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id_pelanggan\": 1, \"total_harga\": 500000}"
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=pesanan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "pesanan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Detail Pesanan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id_pesanan\": 2,\r\n  \"id_produk\": 2,\r\n  \"jumlah\": 1,\r\n  \"harga_satuan\": 150000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=detail_pesanan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "detail_pesanan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Detail Pesanan",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id_pesanan\": 2,\r\n  \"id_produk\": 2,\r\n  \"jumlah\": 1,\r\n  \"harga_satuan\": 150000\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=detail_pesanan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "detail_pesanan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Detail Pesanan",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\": 2, \"harga_satuan\": 150000}"
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=detail_pesanan&id=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "detail_pesanan"
+            },
+            {
+              "key": "id",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Detail Pesanan",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\": 2, \"harga_satuan\": 150000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=detail_pesanan&id=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "detail_pesanan"
+            },
+            {
+              "key": "id",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Laporan Statistik",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "etoko_secret_key_123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=statistik",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "statistik"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"admin123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/tugas_pweb/api.php?data=login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "tugas_pweb",
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "login"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

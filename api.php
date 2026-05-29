@@ -2,14 +2,57 @@
 header('Content-Type: application/json');
 include 'koneksi.php';
 
-// --- PENGATURAN METHOD ---
+// --- PENGATURAN METHOD & INPUT ---
 $method   = $_SERVER['REQUEST_METHOD'];
 $resource = isset($_GET['data']) ? $_GET['data'] : '';
 $id       = isset($_GET['id']) ? intval($_GET['id']) : null;
 $input    = json_decode(file_get_contents('php://input'), true);
 
+// ========================================================
+// 1. ENDPOINT LOGIN (Tanpa Token)
+// ========================================================
+if ($resource == 'login' && $method == 'POST') {
+    $user = $input['username'];
+    $pass = $input['password'];
+
+    // Validasi login ke tabel users
+    $query = mysqli_query($koneksi, "SELECT * FROM users WHERE username='$user' AND password='$pass'");
+    $data  = mysqli_fetch_assoc($query);
+
+    if ($data) {
+        // Generate kode/token random
+        $token = bin2hex(random_bytes(16));
+        // Simpan token ke database agar bisa divalidasi nanti
+        mysqli_query($koneksi, "UPDATE users SET token='$token' WHERE id=" . $data['id']);
+        
+        echo json_encode(["status" => "success", "token" => $token]);
+    } else {
+        http_response_code(401);
+        echo json_encode(["status" => "error", "message" => "Autentikasi Gagal! Username atau password salah."]);
+    }
+    exit; // Berhenti di sini untuk login
+}
+
+// ========================================================
+// 2. VALIDASI TOKEN (Middleware)
+// Seluruh request di bawah ini WAJIB menyertakan token
+// ========================================================
+$headers = getallheaders();
+$user_token = isset($headers['X-Auth-Token']) ? $headers['X-Auth-Token'] : '';
+
+// Cek apakah token ada di database
+$checkToken = mysqli_query($koneksi, "SELECT * FROM users WHERE token='$user_token' AND token IS NOT NULL AND token != ''");
+if (mysqli_num_rows($checkToken) == 0) {
+    http_response_code(403);
+    echo json_encode(["status" => "error", "message" => "Akses Ditolak! Token tidak valid atau Anda belum login."]);
+    exit;
+}
+
+// ========================================================
+// 3. ENDPOINT DATA (Hanya bisa diakses jika token benar)
+// ========================================================
 switch ($resource) {
-    // --- 1. TABEL PRODUK ---
+    // --- TABEL PRODUK ---
     case 'produk':
         if ($method == 'GET') {
             $sql = mysqli_query($koneksi, "SELECT * FROM produk");
@@ -28,7 +71,7 @@ switch ($resource) {
         }
         break;
 
-    // --- 2. TABEL PELANGGAN ---
+    // --- TABEL PELANGGAN ---
     case 'pelanggan':
         if ($method == 'GET') {
             $sql = mysqli_query($koneksi, "SELECT * FROM pelanggan");
@@ -47,7 +90,7 @@ switch ($resource) {
         }
         break;
 
-    // --- 3. TABEL PESANAN ---
+    // --- TABEL PESANAN ---
     case 'pesanan':
         if ($method == 'GET') {
             $sql = mysqli_query($koneksi, "SELECT * FROM pesanan");
@@ -66,7 +109,7 @@ switch ($resource) {
         }
         break;
 
-    // --- 4. TABEL DETAIL PESANAN ---
+    // --- TABEL DETAIL PESANAN ---
     case 'detail_pesanan':
         if ($method == 'GET') {
             $sql = mysqli_query($koneksi, "SELECT * FROM detail_pesanan");
@@ -85,7 +128,7 @@ switch ($resource) {
         }
         break;
 
-    // --- 5. STATISTIK ---
+    // --- STATISTIK ---
     case 'statistik':
         if ($method == 'GET') {
             $q1 = mysqli_query($koneksi, "SELECT COUNT(*) as total_transaksi FROM pesanan");
